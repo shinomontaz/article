@@ -144,7 +144,8 @@ func (qt *Quadtree) Print() string {
 }
 
 func (qt *Quadtree) Retrieve(r pixel.Rect) []pixel.Vec {
-	res := qt.items
+	res := make([]pixel.Vec, len(qt.items))
+	copy(res, qt.items)
 	idx := qt.index(r)
 	if len(qt.nodes) > 0 {
 		if idx != -1 {
